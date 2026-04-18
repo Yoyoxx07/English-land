@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EnglishLand 🌟 Learn English for Kids!</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #4FC3F7;
+    --sun: #FFD600;
+    --grass: #66BB6A;
+    --coral: #FF6B6B;
+    --purple: #B388FF;
+    --pink: #F48FB1;
+    --orange: #FFB74D;
+    --white: #FFFDE7;
+    --navy: #1A237E;
+    --teal: #26C6DA;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(160deg, #e0f7ff 0%, #fff8e1 50%, #f3e5f5 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== ANIMATED BACKGROUND ===== */
+  .bg-clouds {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .cloud {
+    position: absolute;
+    background: rgba(255,255,255,0.55);
+    border-radius: 50px;
+    animation: floatCloud linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: rgba(255,255,255,0.55);
+    border-radius: 50%;
+  }
+  .cloud:nth-child(1){ width:120px;height:40px;top:8%;animation-duration:22s;animation-delay:0s; }
+  .cloud:nth-child(1)::before{ width:60px;height:60px;top:-30px;left:15px; }
+  .cloud:nth-child(1)::after{ width:40px;height:40px;top:-20px;left:50px; }
+  .cloud:nth-child(2){ width:90px;height:30px;top:18%;animation-duration:28s;animation-delay:-8s; }
+  .cloud:nth-child(2)::before{ width:45px;height:45px;top:-22px;left:10px; }
+  .cloud:nth-child(3){ width:160px;height:50px;top:5%;animation-duration:35s;animation-delay:-15s; }
+  .cloud:nth-child(3)::before{ width:80px;height:80px;top:-40px;left:20px; }
+  .cloud:nth-child(3)::after{ width:55px;height:55px;top:-28px;left:70px; }
+  @keyframes floatCloud {
+    from { transform: translateX(-200px); }
+    to { transform: translateX(110vw); }
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative; z-index: 10;
+    background: linear-gradient(135deg, #4FC3F7 0%, #B388FF 100%);
+    padding: 18px 24px 60px;
+    text-align: center;
+    clip-path: ellipse(110% 100% at 50% 0%);
+    box-shadow: 0 8px 32px rgba(79,195,247,0.4);
+  }
+  .header-stars { font-size: 1.6rem; animation: spin 4s linear infinite; display: inline-block; }
+  @keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 3px 4px 0 rgba(0,0,60,0.18), 0 0 40px rgba(255,255,200,0.5);
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin: 8px 0 4px;
+  }
+  .subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: #fffde7;
+    font-weight: 700;
+    text-shadow: 1px 2px 0 rgba(0,0,60,0.15);
+    letter-spacing: 0.5px;
+  }
+  .mascot { font-size: clamp(3rem, 8vw, 5rem); display: block; margin: 0 auto 4px; animation: bounce 1.4s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+  /* ===== NAV TABS ===== */
+  .nav-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(14px);
+    padding: 10px 12px;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+    box-shadow: 0 4px 20px rgba(100,100,200,0.13);
+    border-bottom: 3px solid var(--sky);
+  }
+  .nav-btn {
+    padding: 8px 16px;
+    border: none; border-radius: 30px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.95rem; font-weight: 700;
+    cursor: pointer;
+    transition: all 0.22s;
+    background: #f0f4ff;
+    color: var(--navy);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+  .nav-btn:hover, .nav-btn.active {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 6px 20px rgba(79,195,247,0.35);
+    color: #fff;
+  }
+  .nav-btn[data-section="alphabet"].active, .nav-btn[data-section="alphabet"]:hover { background: var(--coral); }
+  .nav-btn[data-section="numbers"].active, .nav-btn[data-section="numbers"]:hover { background: var(--orange); }
+  .nav-btn[data-section="colors"].active, .nav-btn[data-section="colors"]:hover { background: var(--purple); }
+  .nav-btn[data-section="animals"].active, .nav-btn[data-section="animals"]:hover { background: var(--grass); }
+  .nav-btn[data-section="words"].active, .nav-btn[data-section="words"]:hover { background: var(--teal); }
+  .nav-btn[data-section="sentences"].active, .nav-btn[data-section="sentences"]:hover { background: #FF6FA8; }
+  .nav-btn[data-section="quiz"].active, .nav-btn[data-section="quiz"]:hover { background: var(--sun); color: #333; }
+  .nav-btn[data-section="songs"].active, .nav-btn[data-section="songs"]:hover { background: #7C4DFF; }
+  .nav-btn[data-section="stories"].active, .nav-btn[data-section="stories"]:hover { background: #26A69A; }
+
+  /* ===== MAIN CONTENT ===== */
+  main { position: relative; z-index: 5; padding: 24px 16px 60px; max-width: 1100px; margin: 0 auto; }
+
+  .section { display: none; animation: fadeIn 0.45s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 24px;
+    color: var(--navy);
+  }
+  .section-title span { display: inline-block; animation: wiggle 1.2s ease-in-out infinite; }
+  @keyframes wiggle { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+
+  /* ===== ALPHABET ===== */
+  .alphabet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 12px;
+  }
+  .letter-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: all 0.2s;
+    border: 3px solid transparent;
+    user-select: none;
+  }
+  .letter-card:hover {
+    transform: translateY(-6px) scale(1.07);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+  }
+  .letter-card .big-letter {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .letter-card .small-letter { font-size: 1.4rem; color: #999; font-weight: 700; }
+  .letter-card .letter-example { font-size: 0.72rem; color: #555; margin-top: 4px; font-weight: 600; }
+  .letter-card .letter-emoji { font-size: 1.5rem; }
+
+  /* ===== NUMBERS ===== */
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 14px;
+  }
+  .number-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: all 0.22s;
+  }
+  .number-card:hover { transform: translateY(-6px) scale(1.07); box-shadow: 0 10px 26px rgba(0,0,0,0.14); }
+  .number-card .num { font-family: 'Baloo 2', cursive; font-size: 2.6rem; font-weight: 800; }
+  .number-card .num-word { font-size: 1rem; font-weight: 700; color: #444; margin-top: 2px; }
+  .number-card .num-emoji { font-size: 1.8rem; margin-top: 4px; }
+
+  /* ===== COLORS ===== */
+  .colors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+  }
+  .color-card {
+    border-radius: 24px;
+    padding: 22px 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    transition: all 0.22s;
+    color: #fff;
+    font-weight: 800;
+  }
+  .color-card:hover { transform: translateY(-8px) scale(1.06); box-shadow: 0 14px 32px rgba(0,0,0,0.18); }
+  .color-card .color-name { font-family: 'Baloo 2', cursive; font-size: 1.3rem; }
+  .color-card .color-emoji { font-size: 2rem; margin-bottom: 6px; }
+  .color-card .color-example { font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
+
+  /* ===== ANIMALS ===== */
+  .animals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+  }
+  .animal-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 18px 10px 14px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: all 0.22s;
+    border-bottom: 5px solid transparent;
+  }
+  .animal-card:hover { transform: translateY(-7px) scale(1.06); box-shadow: 0 12px 28px rgba(0,0,0,0.14); }
+  .animal-card .animal-emoji { font-size: 3rem; }
+  .animal-card .animal-name { font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 700; color: #222; margin-top: 6px; }
+  .animal-card .animal-sound { font-size: 0.8rem; color: #888; font-style: italic; margin-top: 2px; }
+
+  /* ===== COMMON WORDS ===== */
+  .words-categories { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 22px; }
+  .word-cat-btn {
+    padding: 8px 18px;
+    border: 3px solid transparent;
+    border-radius: 30px;
+    background: #fff;
+    font-family: 'Baloo 2', cursive;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+  .word-cat-btn:hover, .word-cat-btn.active {
+    background: var(--teal); color: #fff;
+    transform: scale(1.06);
+  }
+  .words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+  }
+  .word-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 14px 10px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    transition: all 0.2s;
+  }
+  .word-card:hover { transform: translateY(-5px); box-shadow: 0 10px 22px rgba(0,0,0,0.13); }
+  .word-card .word-emoji { font-size: 2.2rem; }
+  .word-card .word-en { font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 700; color: #222; margin-top: 4px; }
+  .word-card .word-tip { font-size: 0.75rem; color: #888; margin-top: 2px; }
+
+  /* ===== SENTENCES ===== */
+  .sentences-list { display: flex; flex-direction: column; gap: 14px; }
+  .sentence-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+    cursor: pointer;
+    transition: all 0.22s;
+    border-left: 6px solid var(--sky);
+  }
+  .sentence-card:hover { transform: translateX(6px); box-shadow: 0 8px 24px rgba(0,0,0,0.13); }
+  .sentence-card .s-emoji { font-size: 2.2rem; flex-shrink: 0; }
+  .sentence-card .s-content { flex: 1; }
+  .sentence-card .s-english { font-family: 'Baloo 2', cursive; font-size: 1.15rem; font-weight: 700; color: #1A237E; }
+  .sentence-card .s-situation { font-size: 0.82rem; color: #888; margin-top: 3px; }
+  .sentence-card .s-speak { background: var(--sky); color: #fff; border: none; border-radius: 20px; padding: 6px 14px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; white-space: nowrap; transition: all 0.18s; }
+  .sentence-card .s-speak:hover { background: #0288D1; transform: scale(1.06); }
+
+  /* ===== QUIZ ===== */
+  .quiz-area {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 28px;
+    padding: 32px 28px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .quiz-progress { margin-bottom: 16px; }
+  .quiz-progress-bar { background: #e0e0e0; border-radius: 20px; height: 12px; margin: 8px 0; overflow: hidden; }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--sky), var(--purple)); border-radius: 20px; transition: width 0.4s; }
+  .quiz-question-emoji { font-size: 5rem; margin: 10px 0; animation: popIn 0.4s ease; }
+  @keyframes popIn { from{transform:scale(0.5)} to{transform:scale(1)} }
+  .quiz-question-text { font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; color: var(--navy); margin-bottom: 22px; }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .quiz-option {
+    padding: 14px 10px;
+    border: 3px solid #e0e0e0;
+    border-radius: 16px;
+    background: #f9f9ff;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #333;
+  }
+  .quiz-option:hover { border-color: var(--sky); background: #e3f6fd; transform: scale(1.04); }
+  .quiz-option.correct { background: #E8F5E9; border-color: var(--grass); color: #2E7D32; }
+  .quiz-option.wrong { background: #FFEBEE; border-color: var(--coral); color: #C62828; }
+  .quiz-feedback { font-size: 1.2rem; font-weight: 800; margin-top: 18px; min-height: 32px; }
+  .quiz-score { font-family: 'Baloo 2', cursive; font-size: 1.1rem; color: #666; margin-bottom: 8px; }
+  .quiz-next-btn {
+    margin-top: 18px;
+    padding: 12px 36px;
+    background: linear-gradient(135deg, var(--sky), var(--purple));
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(79,195,247,0.4);
+    display: none;
+  }
+  .quiz-next-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(79,195,247,0.5); }
+  .quiz-complete { text-align: center; }
+  .quiz-complete .trophy { font-size: 5rem; animation: bounce 1s ease-in-out infinite; }
+  .quiz-complete h3 { font-family: 'Baloo 2', cursive; font-size: 2rem; color: var(--navy); margin: 12px 0 8px; }
+  .quiz-restart {
+    padding: 12px 32px;
+    background: var(--sun);
+    color: var(--navy);
+    border: none;
+    border-radius: 30px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(255,214,0,0.4);
+    margin-top: 12px;
+  }
+  .quiz-restart:hover { transform: scale(1.06); }
+
+  /* ===== SONGS ===== */
+  .songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  .song-card {
+    background: #fff;
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+    transition: all 0.22s;
+  }
+  .song-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.14); }
+  .song-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .song-icon { font-size: 2.4rem; }
+  .song-title { font-family: 'Baloo 2', cursive; font-size: 1.2rem; font-weight: 800; color: var(--navy); }
+  .song-desc { font-size: 0.85rem; color: #888; }
+  .song-lyrics {
+    background: #f7f9ff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.7;
+    max-height: 140px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--purple);
+  }
+  .song-play {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(135deg, #B388FF, #7C4DFF);
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .song-play:hover { transform: scale(1.03); box-shadow: 0 6px 18px rgba(179,136,255,0.5); }
+
+  /* ===== STORIES ===== */
+  .stories-list { display: flex; flex-direction: column; gap: 18px; }
+  .story-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+    cursor: pointer;
+    transition: all 0.22s;
+    border-bottom: 5px solid var(--teal);
+  }
+  .story-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.14); }
+  .story-header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .story-emoji { font-size: 3rem; }
+  .story-info .story-title { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 800; color: var(--navy); }
+  .story-info .story-level { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-top: 4px; }
+  .story-preview { font-size: 0.92rem; color: #666; line-height: 1.6; }
+  .story-words { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .story-word-tag { background: #E8F5E9; color: #2E7D32; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; }
+  .story-modal {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,50,0.55); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .story-modal.open { display: flex; }
+  .story-modal-content {
+    background: #fff; border-radius: 28px; padding: 32px 28px; max-width: 640px; width: 100%;
+    max-height: 80vh; overflow-y: auto; position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: popIn 0.3s ease;
+  }
+  .story-close {
+    position: absolute; top: 16px; right: 18px;
+    background: #eee; border: none; border-radius: 50%; width: 36px; height: 36px;
+    font-size: 1.2rem; cursor: pointer; font-weight: 800; color: #555;
+    transition: all 0.18s; line-height: 36px; text-align: center;
+  }
+  .story-close:hover { background: var(--coral); color: #fff; }
+  .story-modal-emoji { font-size: 4rem; display: block; text-align: center; margin-bottom: 10px; }
+  .story-modal-title { font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800; color: var(--navy); text-align: center; margin-bottom: 18px; }
+  .story-text { font-size: 1rem; line-height: 1.9; color: #333; }
+  .story-text p { margin-bottom: 12px; }
+  .story-vocab { margin-top: 20px; padding-top: 16px; border-top: 2px dashed #e0e0e0; }
+  .story-vocab h4 { font-family: 'Baloo 2', cursive; color: var(--navy); margin-bottom: 10px; font-size: 1.1rem; }
+  .vocab-item { display: flex; gap: 10px; margin-bottom: 8px; }
+  .vocab-word { font-weight: 800; color: #1565C0; min-width: 90px; }
+  .vocab-def { color: #555; font-size: 0.9rem; }
+
+  /* ===== SPEAK TOAST ===== */
+  .speak-toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--navy); color: #fff; padding: 12px 24px; border-radius: 30px;
+    font-family: 'Baloo 2', cursive; font-size: 1.05rem; font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 9999; pointer-events: none;
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+  }
+  .speak-toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== TIPS BANNER ===== */
+  .tips-banner {
+    background: linear-gradient(135deg, #E3F2FD, #E8F5E9);
+    border-radius: 20px;
+    padding: 16px 22px;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-left: 6px solid var(--sky);
+  }
+  .tip-icon { font-size: 2rem; }
+  .tip-text { font-size: 0.95rem; color: #37474F; font-weight: 600; }
+  .tip-text strong { color: var(--navy); }
+
+  /* ===== STARS COUNTER ===== */
+  .stars-counter {
+    position: fixed; top: 18px; right: 18px; z-index: 200;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+    border-radius: 30px; padding: 8px 16px;
+    font-family: 'Baloo 2', cursive; font-size: 1rem; font-weight: 800;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    color: var(--navy);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .star-icon { font-size: 1.3rem; animation: spin 3s linear infinite; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 500px) {
+    .alphabet-grid { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 8px; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .song-card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-clouds">
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+</div>
+
+<!-- Stars counter -->
+<div class="stars-counter">
+  <span class="star-icon">⭐</span>
+  <span id="starCount">0</span> Stars
+</div>
+
+<!-- HEADER -->
+<header>
+  <span class="mascot">🦁</span>
+  <h1>🌟 EnglishLand 🌟</h1>
+  <p class="subtitle">Your magical journey to learn English! 🚀✨</p>
+</header>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <button class="nav-btn active" data-section="alphabet">🔤 Alphabet</button>
+  <button class="nav-btn" data-section="numbers">🔢 Numbers</button>
+  <button class="nav-btn" data-section="colors">🎨 Colors</button>
+  <button class="nav-btn" data-section="animals">🐾 Animals</button>
+  <button class="nav-btn" data-section="words">📚 Words</button>
+  <button class="nav-btn" data-section="sentences">💬 Sentences</button>
+  <button class="nav-btn" data-section="songs">🎵 Songs</button>
+  <button class="nav-btn" data-section="stories">📖 Stories</button>
+  <button class="nav-btn" data-section="quiz">🏆 Quiz</button>
+</nav>
+
+<main>
+
+  <!-- ===== ALPHABET ===== -->
+  <section class="section active" id="alphabet">
+    <h2 class="section-title"><span>🔤</span> The Alphabet</h2>
+    <div class="tips-banner">
+      <span class="tip-icon">💡</span>
+      <p class="tip-text"><strong>Tip:</strong> Click any letter card to hear how it sounds! Learn the letter AND a word that starts with it.</p>
+    </div>
+    <div class="alphabet-grid" id="alphabetGrid"></div>
+  </section>
+
+  <!-- ===== NUMBERS ===== -->
+  <section class="section" id="numbers">
+    <h2 class="section-title"><span>🔢</span> Numbers</h2>
+    <div class="tips-banner">
+      <span class="tip-icon">💡</span>
+      <p class="tip-text"><strong>Tip:</strong> Click a number to hear it in English! Practice counting from 1 to 20 every day!</p>
+    </div>
+    <div class="numbers-grid" id="numbersGrid"></div>
+  </section>
+
+  <!-- ===== COLORS ===== -->
+  <section class="section" id="colors">
+    <h2 class="section-title"><span>🎨</span> Colors</h2>
+    <div class="tips-banner">
+      <span class="tip-icon">💡</span>
+      <p class="tip-text"><strong>Tip:</strong> Look around your room and name everything you see in English using its color!</p>
+    </div>
+    <div class="colors-grid" id="colorsGrid"></div>
+  </section>
+
+  <!-- ===== ANIMALS ===== -->
+  <section class="section" id="animals">
+    <h2 class="section-title"><span>🐾</span> Animals</h2>
+    <div class="tips-banner">
+      <span class="tip-icon">💡</span>
+      <p class="tip-text"><strong>Tip:</strong> Click an animal to hear its name and sound in English! Can you make the sound too?</p>
+    </div>
+    <div class="animals-grid" id="animalsGrid"></div>
+  </section>
+
+  <!-- ===== COMMON WORDS ===== -->
+  <section class="section" id="words">
+    <h2 class="section-title"><span>📚</span> Common Words</h2>
+    <div class="tips-banner">
+      <span class="tip-icon">💡</span>
+      <p class="tip-text"><strong>Tip:</strong> Try to use 5 new words every day. The more you use them, the faster you remember them!</p>
+    </div>
+    <div class="words-categories" id="wordCats"></div>
+    <div class="words-grid" id="wordsGrid"></div>
+  </section>
+
+  <!-- ===== SENTENCES ===== -->
+  <section class="section" id="sentences">
+    <h2 class="section-title"><span>💬</span> Useful Sentences</h2>
+    <div class="tips-banner">
+      <span class="tip-icon">💡</span>
+      <p class="tip-text"><strong>Tip:</strong> Repeat each sentence out loud 3 times. Say it slowly first, then faster! Practice makes perfect! 🌟</p>
+    </div>
+    <div class="sentences-list" id="sentencesList"></div>
+  </section>
+
+  <!-- ===== SONGS ===== -->
+  <section class="section" id="songs">
+    <h2 class="section-title"><span>🎵</span> English Songs & Rhymes</h2>
+    <div class="tips-banner">
+      <span class="tip-icon">💡</span>
+      <p class="tip-text"><strong>Tip:</strong> Singing is one of the BEST ways to learn English! Songs help you remember words easily and have fun!</p>
+    </div>
+    <div class="songs-grid" id="songsGrid"></div>
+  </section>
+
+  <!-- ===== STORIES ===== -->
+  <section class="section" id="stories">
+    <h2 class="section-title"><span>📖</span> Short Stories</h2>
+    <div class="tips-banner">
+      <span class="tip-icon">💡</span>
+      <p class="tip-text"><strong>Tip:</strong> Read each story slowly. Look at the vocabulary words at the bottom to understand new words!</p>
+    </div>
+    <div class="stories-list" id="storiesList"></div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section class="section" id="quiz">
+    <h2 class="section-title"><span>🏆</span> Test Your English!</h2>
+    <div class="quiz-area" id="quizArea"></div>
+  </section>
+
+</main>
+
+<!-- Story Modal -->
+<div class="story-modal" id="storyModal">
+  <div class="story-modal-content" id="storyModalContent"></div>
+</div>
+
+<!-- Speak Toast -->
+<div class="speak-toast" id="speakToast">🔊 Listening...</div>
+
+<script>
+// ===== DATA =====
+
+const alphabetData = [
+  {u:'A',l:'a',word:'Apple',emoji:'🍎'},
+  {u:'B',l:'b',word:'Ball',emoji:'⚽'},
+  {u:'C',l:'c',word:'Cat',emoji:'🐱'},
+  {u:'D',l:'d',word:'Dog',emoji:'🐶'},
+  {u:'E',l:'e',word:'Elephant',emoji:'🐘'},
+  {u:'F',l:'f',word:'Fish',emoji:'🐟'},
+  {u:'G',l:'g',word:'Grapes',emoji:'🍇'},
+  {u:'H',l:'h',word:'Hat',emoji:'🎩'},
+  {u:'I',l:'i',word:'Ice cream',emoji:'🍦'},
+  {u:'J',l:'j',word:'Jump',emoji:'🦘'},
+  {u:'K',l:'k',word:'Kite',emoji:'🪁'},
+  {u:'L',l:'l',word:'Lion',emoji:'🦁'},
+  {u:'M',l:'m',word:'Moon',emoji:'🌙'},
+  {u:'N',l:'n',word:'Nest',emoji:'🪺'},
+  {u:'O',l:'o',word:'Orange',emoji:'🍊'},
+  {u:'P',l:'p',word:'Pizza',emoji:'🍕'},
+  {u:'Q',l:'q',word:'Queen',emoji:'👑'},
+  {u:'R',l:'r',word:'Rainbow',emoji:'🌈'},
+  {u:'S',l:'s',word:'Sun',emoji:'☀️'},
+  {u:'T',l:'t',word:'Tiger',emoji:'🐯'},
+  {u:'U',l:'u',word:'Umbrella',emoji:'☂️'},
+  {u:'V',l:'v',word:'Violin',emoji:'🎻'},
+  {u:'W',l:'w',word:'Watermelon',emoji:'🍉'},
+  {u:'X',l:'x',word:'Xylophone',emoji:'🎵'},
+  {u:'Y',l:'y',word:'Yo-yo',emoji:'🪀'},
+  {u:'Z',l:'z',word:'Zebra',emoji:'🦓'},
+];
+
+const colors = [
+  ['#E53935','Red','🍎','Red apple'],['#F57C00','Orange','🍊','Orange fruit'],
+  ['#F9A825','Yellow','🌟','Yellow star'],['#43A047','Green','🌿','Green leaf'],
+  ['#1E88E5','Blue','🌊','Blue ocean'],['#8E24AA','Purple','🍇','Purple grapes'],
+  ['#D81B60','Pink','🌸','Pink flower'],['#6D4C41','Brown','🐻','Brown bear'],
+  ['#212121','Black','🐈','Black cat'],['#FFFFFF','White','⬜','White cloud'],
+  ['#78909C','Gray','🐘','Gray elephant'],['#F06292','Hot Pink','💖','Hot pink heart'],
+];
+
+const numbersData = [
+  {n:1,w:'One',e:'1️⃣'},{n:2,w:'Two',e:'2️⃣'},{n:3,w:'Three',e:'3️⃣'},
+  {n:4,w:'Four',e:'4️⃣'},{n:5,w:'Five',e:'5️⃣'},{n:6,w:'Six',e:'6️⃣'},
+  {n:7,w:'Seven',e:'7️⃣'},{n:8,w:'Eight',e:'8️⃣'},{n:9,w:'Nine',e:'9️⃣'},
+  {n:10,w:'Ten',e:'🔟'},{n:11,w:'Eleven',e:'⭐'},{n:12,w:'Twelve',e:'🌟'},
+  {n:13,w:'Thirteen',e:'🎯'},{n:14,w:'Fourteen',e:'🎪'},{n:15,w:'Fifteen',e:'🎠'},
+  {n:16,w:'Sixteen',e:'🎡'},{n:17,w:'Seventeen',e:'🎢'},{n:18,w:'Eighteen',e:'🎨'},
+  {n:19,w:'Nineteen',e:'🎭'},{n:20,w:'Twenty',e:'🏆'},
+];
+
+const animalsData = [
+  {e:'🐶',n:'Dog',s:'Woof woof!'},{e:'🐱',n:'Cat',s:'Meow!'},{e:'🐭',n:'Mouse',s:'Squeak!'},
+  {e:'🐹',n:'Hamster',s:'Squeak!'},{e:'🐰',n:'Rabbit',s:'...'},{e:'🦊',n:'Fox',s:'Ring-ding-ding!'},
+  {e:'🐻',n:'Bear',s:'Growl!'},{e:'🐼',n:'Panda',s:'...'},{e:'🐨',n:'Koala',s:'...'},
+  {e:'🐯',n:'Tiger',s:'Roar!'},{e:'🦁',n:'Lion',s:'Roar!'},{e:'🐮',n:'Cow',s:'Moo!'},
+  {e:'🐷',n:'Pig',s:'Oink oink!'},{e:'🐸',n:'Frog',s:'Ribbit!'},{e:'🐵',n:'Monkey',s:'Ooh ooh!'},
+  {e:'🐔',n:'Chicken',s:'Cluck cluck!'},{e:'🐧',n:'Penguin',s:'...'},{e:'🐦',n:'Bird',s:'Tweet!'},
+  {e:'🐤',n:'Chick',s:'Cheep!'},{e:'🦆',n:'Duck',s:'Quack quack!'},{e:'🦅',n:'Eagle',s:'Screech!'},
+  {e:'🦋',n:'Butterfly',s:'...'},{e:'🐛',n:'Caterpillar',s:'...'},{e:'🐌',n:'Snail',s:'...'},
+  {e:'🐞',n:'Ladybug',s:'...'},{e:'🐜',n:'Ant',s:'...'},{e:'🐝',n:'Bee',s:'Buzz buzz!'},
+  {e:'🐢',n:'Turtle',s:'...'},{e:'🐍',n:'Snake',s:'Hiss!'},{e:'🦎',n:'Lizard',s:'...'},
+  {e:'🦕',n:'Dinosaur',s:'Roar!'},{e:'🐳',n:'Whale',s:'...'},{e:'🐬',n:'Dolphin',s:'Click!'},
+  {e:'🦈',n:'Shark',s:'...'},{e:'🐙',n:'Octopus',s:'...'},{e:'🐠',n:'Fish',s:'...'},
+];
+
+const wordCategories = {
+  'Body 🫀': [
+    {e:'👁️',w:'Eye',t:'You see with it'},
+    {e:'👃',w:'Nose',t:'You smell with it'},
+    {e:'👂',w:'Ear',t:'You hear with it'},
+    {e:'👄',w:'Mouth',t:'You eat and talk'},
+    {e:'🦷',w:'Teeth',t:'You chew food'},
+    {e:'💪',w:'Arm',t:'Strong body part'},
+    {e:'🦵',w:'Leg',t:'You walk with it'},
+    {e:'🖐️',w:'Hand',t:'5 fingers'},
+    {e:'🦶',w:'Foot',t:'Bottom of leg'},
+    {e:'❤️',w:'Heart',t:'Pumps your blood'},
+  ],
+  'Food 🍎': [
+    {e:'🍎',w:'Apple',t:'Red or green fruit'},
+    {e:'🍌',w:'Banana',t:'Yellow fruit'},
+    {e:'🍕',w:'Pizza',t:'Yummy dinner!'},
+    {e:'🍔',w:'Burger',t:'Fast food'},
+    {e:'🍦',w:'Ice cream',t:'Cold & sweet'},
+    {e:'🍰',w:'Cake',t:'Birthday treat'},
+    {e:'🥛',w:'Milk',t:'White drink'},
+    {e:'🧃',w:'Juice',t:'Fruity drink'},
+    {e:'🍞',w:'Bread',t:'Baked food'},
+    {e:'🥚',w:'Egg',t:'For breakfast'},
+  ],
+  'School 📚': [
+    {e:'📚',w:'Book',t:'You read it'},
+    {e:'✏️',w:'Pencil',t:'You write with it'},
+    {e:'📏',w:'Ruler',t:'Measure things'},
+    {e:'🎒',w:'Bag',t:'Carry your things'},
+    {e:'🖊️',w:'Pen',t:'Write in ink'},
+    {e:'📐',w:'Triangle',t:'Math tool'},
+    {e:'🔬',w:'Science',t:'Explore the world'},
+    {e:'🖥️',w:'Computer',t:'Type and browse'},
+    {e:'🖼️',w:'Drawing',t:'Art on paper'},
+    {e:'📝',w:'Notebook',t:'Write your notes'},
+  ],
+  'Home 🏠': [
+    {e:'🛏️',w:'Bed',t:'You sleep in it'},
+    {e:'🪑',w:'Chair',t:'You sit on it'},
+    {e:'🚪',w:'Door',t:'Open and close'},
+    {e:'🪟',w:'Window',t:'See outside'},
+    {e:'🛁',w:'Bathtub',t:'Take a bath'},
+    {e:'🚿',w:'Shower',t:'Get clean'},
+    {e:'🛋️',w:'Sofa',t:'Sit & relax'},
+    {e:'💡',w:'Lamp',t:'Gives you light'},
+    {e:'📺',w:'TV',t:'Watch shows'},
+    {e:'🧸',w:'Toy',t:'Play with it'},
+  ],
+  'Feelings 😊': [
+    {e:'😊',w:'Happy',t:'You feel great!'},
+    {e:'😢',w:'Sad',t:'You feel bad'},
+    {e:'😡',w:'Angry',t:'You feel mad'},
+    {e:'😱',w:'Scared',t:'Something is scary'},
+    {e:'😴',w:'Tired',t:'Need to sleep'},
+    {e:'🤩',w:'Excited',t:'Something amazing!'},
+    {e:'😰',w:'Nervous',t:'A bit worried'},
+    {e:'🤔',w:'Thinking',t:'Using your brain'},
+    {e:'😍',w:'Love',t:'You really like it'},
+    {e:'🤒',w:'Sick',t:'Not feeling well'},
+  ],
+};
+
+const sentences = [
+  {e:'👋',s:'Hello! My name is ___.',sit:'When you meet someone new'},
+  {e:'🌅',s:'Good morning! How are you?',sit:'Greeting in the morning'},
+  {e:'🌙',s:'Good night! Sweet dreams!',sit:'Going to bed'},
+  {e:'🙏',s:'Thank you very much!',sit:'When someone helps you'},
+  {e:'😊',s:'You\'re welcome!',sit:'After someone says thank you'},
+  {e:'🙋',s:'Can I go to the bathroom, please?',sit:'Asking permission at school'},
+  {e:'❓',s:'I don\'t understand. Can you repeat that?',sit:'When you don\'t understand'},
+  {e:'📖',s:'I love reading books.',sit:'Sharing a hobby'},
+  {e:'🍽️',s:'I am hungry. What\'s for lunch?',sit:'When you need food'},
+  {e:'🎒',s:'I am ready for school!',sit:'Morning routine'},
+  {e:'🤝',s:'Nice to meet you!',sit:'First time meeting someone'},
+  {e:'📞',s:'Can I call my mom, please?',sit:'Asking to use the phone'},
+  {e:'😷',s:'I don\'t feel well today.',sit:'When you\'re sick'},
+  {e:'🎉',s:'Happy Birthday! I hope you have a great day!',sit:'Wishing happy birthday'},
+  {e:'🌟',s:'Wow, that\'s amazing!',sit:'When something is cool'},
+  {e:'🤝',s:'Let\'s be friends!',sit:'Making a new friend'},
+  {e:'🏠',s:'Where do you live?',sit:'Asking about someone\'s home'},
+  {e:'🎨',s:'My favourite colour is blue.',sit:'Sharing your favourite colour'},
+  {e:'📺',s:'What is your favourite TV show?',sit:'Talking about TV'},
+  {e:'🎂',s:'When is your birthday?',sit:'Asking about birthdays'},
+];
+
+const songs = [
+  {
+    icon:'🌟',
+    title:'Twinkle Twinkle Little Star',
+    desc:'A classic bedtime song about stars in the sky',
+    lyrics:`Twinkle, twinkle, little star,
+How I wonder what you are!
+Up above the world so high,
+Like a diamond in the sky.
+
+When the blazing sun is gone,
+When he nothing shines upon,
+Then you show your little light,
+Twinkle, twinkle, through the night.`
+  },
+  {
+    icon:'🔤',
+    title:'The ABC Song',
+    desc:'Learn the alphabet while having fun!',
+    lyrics:`A B C D E F G
+H I J K L M N O P
+Q R S
+T U V
+W X
+Y and Z
+
+Now I know my ABCs,
+Next time won't you sing with me?`
+  },
+  {
+    icon:'🎵',
+    title:'Head, Shoulders, Knees and Toes',
+    desc:'Move your body and learn body parts!',
+    lyrics:`Head, shoulders, knees and toes,
+Knees and toes!
+Head, shoulders, knees and toes,
+Knees and toes!
+
+Eyes and ears and mouth and nose,
+Head, shoulders, knees and toes,
+Knees and toes!`
+  },
+  {
+    icon:'🌈',
+    title:'Rain Rain Go Away',
+    desc:'A fun rainy-day rhyme to practice pronunciation',
+    lyrics:`Rain, rain, go away,
+Come again another day.
+Little children want to play.
+Rain, rain, go away!
+
+Rain, rain, go to Spain,
+Never show your face again.
+Little children want to play.
+Rain, rain, go away!`
+  },
+  {
+    icon:'🐻',
+    title:'Teddy Bear, Teddy Bear',
+    desc:'Action rhyme to learn action verbs!',
+    lyrics:`Teddy bear, teddy bear,
+Turn around!
+Teddy bear, teddy bear,
+Touch the ground!
+
+Teddy bear, teddy bear,
+Show your shoe!
+Teddy bear, teddy bear,
+That will do!
+
+Teddy bear, teddy bear,
+Go upstairs!
+Teddy bear, teddy bear,
+Say your prayers!`
+  },
+  {
+    icon:'🎶',
+    title:'Old MacDonald Had a Farm',
+    desc:'Learn animal sounds in English!',
+    lyrics:`Old MacDonald had a farm, E-I-E-I-O!
+And on his farm he had a cow, E-I-E-I-O!
+With a moo moo here, and a moo moo there,
+Here a moo, there a moo, everywhere a moo moo!
+Old MacDonald had a farm, E-I-E-I-O!
+
+(Continue with pig = oink, duck = quack, dog = woof...)`
+  },
+];
+
+const stories = [
+  {
+    e:'🌞',
+    title:'The Friendly Sun',
+    level:'Beginner',
+    lvlColor:'#E8F5E9',lvlTxt:'#2E7D32',
+    preview:'Every morning the Sun wakes up early and smiles at the world...',
+    text:`<p>Every morning, the Sun wakes up early. He opens his big yellow eyes and smiles at the world below.</p>
+<p>"Good morning, flowers!" says the Sun. The flowers open their petals and say hello.</p>
+<p>"Good morning, birds!" says the Sun. The birds start to sing beautiful songs.</p>
+<p>"Good morning, children!" says the Sun. The children wake up and go to school.</p>
+<p>The Sun loves his job. He gives light to the world. He gives warmth to all the animals and people.</p>
+<p>At night, the Sun is tired. He goes to sleep behind the big mountains. "Good night, world!" he says.</p>
+<p>And the Moon comes out to watch over everyone while they sleep.</p>
+<p>The next morning, the Sun will wake up again — happy and bright! 🌟</p>`,
+    vocab:[
+      {w:'Morning',d:'The early part of the day, after night'},
+      {w:'Petals',d:'The colourful parts of a flower'},
+      {w:'Warmth',d:'A nice feeling of heat or love'},
+      {w:'Tired',d:'When you need to rest or sleep'},
+    ],
+    words:['morning','smile','flower','bird','light','night','sleep']
+  },
+  {
+    e:'🐣',
+    title:'The Little Chick',
+    level:'Beginner',
+    lvlColor:'#FFF9C4',lvlTxt:'#F57F17',
+    preview:'Inside a small egg, there was a tiny chick who wanted to see the world...',
+    text:`<p>Inside a small egg, there was a tiny chick. The egg was yellow and warm. The chick slept inside.</p>
+<p>One day, the chick heard something. "Cheep cheep!" it said. It wanted to come out.</p>
+<p>The chick pushed and pushed. Crack! A small hole appeared in the egg.</p>
+<p>The chick pushed again. CRACK! The egg broke open! The little chick came out.</p>
+<p>"Hello, world!" said the chick. It looked around. It saw green grass, blue sky, and a big yellow sun.</p>
+<p>The chick's mother ran over. "Welcome, my baby! I love you!" she said.</p>
+<p>The little chick was so happy. It jumped and danced and said "Cheep cheep cheep!"</p>
+<p>Every day it learned something new. And every day, the world became more wonderful. 🌈</p>`,
+    vocab:[
+      {w:'Tiny',d:'Very very small'},
+      {w:'Crack',d:'A small break or split'},
+      {w:'Appeared',d:'Started to show or become visible'},
+      {w:'Wonderful',d:'Amazing and beautiful'},
+    ],
+    words:['egg','chick','push','crack','sky','jump','happy']
+  },
+  {
+    e:'🌳',
+    title:'The Magic Tree',
+    level:'Intermediate',
+    lvlColor:'#E3F2FD',lvlTxt:'#1565C0',
+    preview:'In the middle of the forest, there was a very special tree that could talk...',
+    text:`<p>In the middle of a green forest, there was a very special tree. This tree could talk!</p>
+<p>One day, a boy named Sam came to the forest. He sat under the tree and felt sad.</p>
+<p>"Why are you sad?" asked the tree.</p>
+<p>Sam was surprised! "You can talk!" he said.</p>
+<p>"Yes," said the tree. "I talk to children who need a friend. Now, tell me — why are you sad?"</p>
+<p>"I have no friends at school," said Sam quietly.</p>
+<p>The tree thought for a moment. "Every morning," it said, "smile at one person. Say hello. Ask their name. That is how friendship begins."</p>
+<p>Sam went to school the next day. He smiled at a girl named Lily. "Hello! My name is Sam. What is yours?"</p>
+<p>Lily smiled back. "I'm Lily! Do you want to play?"</p>
+<p>From that day on, Sam and Lily were best friends. And every weekend, they visited the magic tree together — just to say thank you. 🌟</p>`,
+    vocab:[
+      {w:'Forest',d:'A large area with many trees'},
+      {w:'Surprised',d:'A feeling when something unexpected happens'},
+      {w:'Quietly',d:'In a soft, gentle voice'},
+      {w:'Friendship',d:'The feeling between good friends'},
+    ],
+    words:['forest','smile','friend','hello','happy','talk','school']
+  },
+];
+
+// Quiz questions pool
+const allQuizQuestions = [
+  {q:'What is this animal? 🐘',opts:['Dog','Elephant','Horse','Lion'],a:1},
+  {q:'What color is the sky on a sunny day?',opts:['Red','Green','Blue','Yellow'],a:2},
+  {q:'Which number comes after SEVEN?',opts:['Six','Nine','Eight','Ten'],a:2},
+  {q:'What letter does 🍎 start with?',opts:['B','C','A','D'],a:2},
+  {q:'How do you say hello in the morning? 🌅',opts:['Good night','Good morning','Goodbye','Good evening'],a:1},
+  {q:'What sound does a 🐄 make?',opts:['Moo','Woof','Meow','Oink'],a:0},
+  {q:'How many letters are in the alphabet?',opts:['20','24','26','28'],a:2},
+  {q:'Which word is a COLOUR?',opts:['Apple','Jump','Blue','Happy'],a:2},
+  {q:'What does "Thank you" mean?',opts:['I am hungry','You are welcome','I am grateful','Hello friend'],a:2},
+  {q:'What animal says "Ribbit"? 🐸',opts:['Frog','Fish','Duck','Cat'],a:0},
+  {q:'Which word is a NUMBER?',opts:['Orange','Seven','Run','Warm'],a:1},
+  {q:'What is 🌙?',opts:['The Sun','A Star','The Moon','A Cloud'],a:2},
+  {q:'What letter comes after C?',opts:['A','B','D','E'],a:2},
+  {q:'How do you say goodbye?',opts:['Hello','Goodbye','Thank you','Sorry'],a:1},
+  {q:'Which animal lives in the ocean? 🌊',opts:['Lion','Eagle','Dolphin','Rabbit'],a:2},
+  {q:'What emoji shows you are HAPPY? 😊',opts:['😢','😡','😴','😊'],a:3},
+  {q:'Which is a food? 🍽️',opts:['Chair','Pizza','Window','Pencil'],a:1},
+  {q:'What letter starts "Sun"? ☀️',opts:['A','B','T','S'],a:3},
+  {q:'What number is TEN?',opts:['8','9','10','11'],a:2},
+  {q:'Which word means you feel bad? 😢',opts:['Happy','Excited','Sad','Angry'],a:2},
+];
+
+// ===== STATE =====
+let stars = 0;
+let currentWordCat = Object.keys(wordCategories)[0];
+let quizQuestions = [];
+let currentQuizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+// ===== SPEAK =====
+function speak(text, rate=0.85) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = rate; u.pitch = 1.2; u.lang = 'en-US';
+  window.speechSynthesis.speak(u);
+  showToast('🔊 ' + text);
+  addStar(1);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('speakToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function addStar(n) {
+  stars += n;
+  document.getElementById('starCount').textContent = stars;
+}
+
+// ===== RENDER ALPHABET =====
+function renderAlphabet() {
+  const grid = document.getElementById('alphabetGrid');
+  const palette = ['#FF8A80','#FFD180','#CCFF90','#A7FFEB','#82B1FF','#EA80FC','#FF9E80','#F4FF81'];
+  alphabetData.forEach((l, i) => {
+    const card = document.createElement('div');
+    card.className = 'letter-card';
+    card.style.borderColor = palette[i % palette.length];
+    card.innerHTML = `
+      <div class="big-letter" style="color:${palette[i%palette.length]}">${l.u}</div>
+      <div class="small-letter">${l.l}</div>
+      <div class="letter-emoji">${l.emoji}</div>
+      <div class="letter-example">${l.word}</div>
+    `;
+    card.addEventListener('click', () => speak(l.u + '. ' + l.word));
+    grid.appendChild(card);
+  });
+}
+
+// ===== RENDER NUMBERS =====
+function renderNumbers() {
+  const grid = document.getElementById('numbersGrid');
+  const palette = ['#FF6B6B','#FF8E53','#FFD600','#66BB6A','#26C6DA','#5C6BC0','#AB47BC','#E91E63','#009688','#FF7043'];
+  numbersData.forEach((n, i) => {
+    const card = document.createElement('div');
+    card.className = 'number-card';
+    card.style.borderBottom = `5px solid ${palette[i%palette.length]}`;
+    card.innerHTML = `
+      <div class="num" style="color:${palette[i%palette.length]}">${n.n}</div>
+      <div class="num-word">${n.w}</div>
+      <div class="num-emoji">${n.e}</div>
+    `;
+    card.addEventListener('click', () => speak(n.w));
+    grid.appendChild(card);
+  });
+}
+
+// ===== RENDER COLORS =====
+function renderColors() {
+  const grid = document.getElementById('colorsGrid');
+  colors.forEach(([bg, name, emoji, example]) => {
+    const card = document.createElement('div');
+    card.className = 'color-card';
+    card.style.background = bg;
+    if (name==='White') { card.style.color='#333'; card.style.border='2px solid #e0e0e0'; }
+    if (name==='Yellow') { card.style.color='#333'; }
+    card.innerHTML = `
+      <div class="color-emoji">${emoji}</div>
+      <div class="color-name">${name}</div>
+      <div class="color-example">${example}</div>
+    `;
+    card.addEventListener('click', () => speak(name + '. ' + example));
+    grid.appendChild(card);
+  });
+}
+
+// ===== RENDER ANIMALS =====
+function renderAnimals() {
+  const grid = document.getElementById('animalsGrid');
+  const palette = ['#FF8A80','#FFD180','#CCFF90','#A7FFEB','#82B1FF','#EA80FC'];
+  animalsData.forEach((a, i) => {
+    const card = document.createElement('div');
+    card.className = 'animal-card';
+    card.style.borderBottomColor = palette[i%palette.length];
+    card.innerHTML = `
+      <div class="animal-emoji">${a.e}</div>
+      <div class="animal-name">${a.n}</div>
+      <div class="animal-sound">${a.s}</div>
+    `;
+    card.addEventListener('click', () => speak(a.n + '! It says: ' + a.s));
+    grid.appendChild(card);
+  });
+}
+
+// ===== RENDER WORDS =====
+function renderWordCats() {
+  const cats = document.getElementById('wordCats');
+  Object.keys(wordCategories).forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'word-cat-btn' + (cat===currentWordCat?' active':'');
+    btn.textContent = cat;
+    btn.addEventListener('click', () => {
+      currentWordCat = cat;
+      document.querySelectorAll('.word-cat-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderWords();
+    });
+    cats.appendChild(btn);
+  });
+}
+
+function renderWords() {
+  const grid = document.getElementById('wordsGrid');
+  grid.innerHTML = '';
+  (wordCategories[currentWordCat]||[]).forEach(w => {
+    const card = document.createElement('div');
+    card.className = 'word-card';
+    card.innerHTML = `
+      <div class="word-emoji">${w.e}</div>
+      <div class="word-en">${w.w}</div>
+      <div class="word-tip">${w.t}</div>
+    `;
+    card.addEventListener('click', () => speak(w.w + '. ' + w.t));
+    grid.appendChild(card);
+  });
+}
+
+// ===== RENDER SENTENCES =====
+function renderSentences() {
+  const list = document.getElementById('sentencesList');
+  sentences.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'sentence-card';
+    card.innerHTML = `
+      <div class="s-emoji">${s.e}</div>
+      <div class="s-content">
+        <div class="s-english">"${s.s}"</div>
+        <div class="s-situation">📍 ${s.sit}</div>
+      </div>
+      <button class="s-speak" onclick="speak(this.closest('.sentence-card').querySelector('.s-english').textContent.replace(/[\"]/g,''))">🔊 Say It!</button>
+    `;
+    list.appendChild(card);
+  });
+}
+
+// ===== RENDER SONGS =====
+function renderSongs() {
+  const grid = document.getElementById('songsGrid');
+  songs.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'song-card';
+    card.innerHTML = `
+      <div class="song-header">
+        <div class="song-icon">${s.icon}</div>
+        <div>
+          <div class="song-title">${s.title}</div>
+          <div class="song-desc">${s.desc}</div>
+        </div>
+      </div>
+      <div class="song-lyrics">${s.lyrics.replace(/\n/g,'<br>')}</div>
+      <button class="song-play" onclick="speak(${JSON.stringify(s.lyrics.split('\n').slice(0,4).join('. '))}, 0.75)">🎵 Read Aloud (First Verse)</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ===== RENDER STORIES =====
+function renderStories() {
+  const list = document.getElementById('storiesList');
+  stories.forEach((s, idx) => {
+    const card = document.createElement('div');
+    card.className = 'story-card';
+    card.innerHTML = `
+      <div class="story-header">
+        <div class="story-emoji">${s.e}</div>
+        <div class="story-info">
+          <div class="story-title">${s.title}</div>
+          <span class="story-level" style="background:${s.lvlColor};color:${s.lvlTxt}">${s.level}</span>
+        </div>
+      </div>
+      <p class="story-preview">${s.preview}</p>
+      <div class="story-words">
+        ${s.words.map(w=>`<span class="story-word-tag">${w}</span>`).join('')}
+      </div>
+    `;
+    card.addEventListener('click', () => openStory(idx));
+    list.appendChild(card);
+  });
+}
+
+function openStory(idx) {
+  const s = stories[idx];
+  const modal = document.getElementById('storyModal');
+  const content = document.getElementById('storyModalContent');
+  content.innerHTML = `
+    <button class="story-close" onclick="document.getElementById('storyModal').classList.remove('open')">✕</button>
+    <span class="story-modal-emoji">${s.e}</span>
+    <div class="story-modal-title">${s.title}</div>
+    <div class="story-text">${s.text}</div>
+    <div class="story-vocab">
+      <h4>📚 New Words</h4>
+      ${s.vocab.map(v=>`
+        <div class="vocab-item">
+          <div class="vocab-word" onclick="speak('${v.w}')" style="cursor:pointer">🔊 ${v.w}</div>
+          <div class="vocab-def">${v.d}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  modal.classList.add('open');
+  addStar(3);
+  showToast('🌟 +3 Stars for reading!');
+}
+
+// ===== RENDER QUIZ =====
+function initQuiz() {
+  quizQuestions = [...allQuizQuestions].sort(() => Math.random()-0.5).slice(0, 10);
+  currentQuizIndex = 0;
+  quizScore = 0;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const area = document.getElementById('quizArea');
+  if (currentQuizIndex >= quizQuestions.length) {
+    const pct = Math.round((quizScore / quizQuestions.length) * 100);
+    area.innerHTML = `
+      <div class="quiz-complete">
+        <div class="trophy">${pct>=80?'🏆':pct>=50?'🥈':'⭐'}</div>
+        <h3>Quiz Complete!</h3>
+        <p style="font-size:1.3rem;color:#555;margin:8px 0">You got <strong style="color:var(--navy)">${quizScore} / ${quizQuestions.length}</strong> correct!</p>
+        <p style="font-size:1.1rem;color:#888">${pct>=80?'Amazing job! You are an English star! 🌟':pct>=50?'Good work! Keep practicing! 💪':'Keep studying! You can do it! 📚'}</p>
+        <button class="quiz-restart" onclick="initQuiz()">🔄 Play Again!</button>
+      </div>
+    `;
+    addStar(quizScore * 2);
+    showToast(`🎉 Quiz done! +${quizScore*2} stars!`);
+    return;
+  }
+  const q = quizQuestions[currentQuizIndex];
+  const progress = ((currentQuizIndex) / quizQuestions.length) * 100;
+  quizAnswered = false;
+  area.innerHTML = `
+    <div class="quiz-progress">
+      <div class="quiz-score">Question ${currentQuizIndex+1} of ${quizQuestions.length} &nbsp;|&nbsp; ⭐ Score: ${quizScore}</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${progress}%"></div></div>
+    </div>
+    <div class="quiz-question-emoji">${q.q.match(/[\u{1F300}-\u{1FAFF}]/gu)?.[0]||'🤔'}</div>
+    <div class="quiz-question-text">${q.q.replace(/[\u{1F300}-\u{1FAFF}]/gu,'').trim()}</div>
+    <div class="quiz-options">
+      ${q.opts.map((o,i)=>`<button class="quiz-option" onclick="answerQuiz(${i})">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <button class="quiz-next-btn" id="qNext" onclick="nextQuizQuestion()">Next →</button>
+  `;
+}
+
+function answerQuiz(i) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizQuestions[currentQuizIndex];
+  const opts = document.querySelectorAll('.quiz-option');
+  const feedback = document.getElementById('qFeedback');
+  const nextBtn = document.getElementById('qNext');
+  opts.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.a) btn.classList.add('correct');
+    else if (idx === i && i !== q.a) btn.classList.add('wrong');
+  });
+  if (i === q.a) {
+    quizScore++;
+    feedback.style.color = '#2E7D32';
+    feedback.textContent = '✅ Correct! Well done! 🎉';
+    addStar(5);
+  } else {
+    feedback.style.color = '#C62828';
+    feedback.textContent = `❌ The answer is: "${q.opts[q.a]}"`;
+  }
+  nextBtn.style.display = 'inline-block';
+}
+
+function nextQuizQuestion() {
+  currentQuizIndex++;
+  renderQuizQuestion();
+}
+
+// ===== NAV =====
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    const id = btn.getAttribute('data-section');
+    document.getElementById(id).classList.add('active');
+    if (id === 'quiz') initQuiz();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// Close modal on outside click
+document.getElementById('storyModal').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('open');
+});
+
+// ===== INIT =====
+renderAlphabet();
+renderNumbers();
+renderColors();
+renderAnimals();
+renderWordCats();
+renderWords();
+renderSentences();
+renderSongs();
+renderStories();
+</script>
+</body>
+</html>
